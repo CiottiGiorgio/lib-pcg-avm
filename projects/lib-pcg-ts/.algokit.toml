@@ -25,9 +25,7 @@ audit-teal = { commands = [
 # Commands intented for CI only, prefixed with `ci-` by convention
 ci-teal-diff = { commands = [
   'git add -N ./contracts/artifacts',
-  # The TEALScript artifacts embed the version of the algod used to compile them, which floats with the LocalNet image.
-  # Ignore those lines so that the check only catches changes in the compiled output.
-  """git diff --exit-code --minimal -I '^ *"minor": ' -I '^ *"patch": ' -I '^ *"commitHash": ' ./contracts/artifacts""",
+  'git diff --exit-code --minimal ./contracts/artifacts',
 ], description = 'Check TEAL files for differences' }
 ci-lint = { commands = [
   'npm run lint'
