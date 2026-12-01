@@ -13,6 +13,8 @@ updates:
       #  fix mypy's version to the exact requirement that puyapy wants;
       #  or ignore mypy updates from dependabot and always have the version puyapy wants.
       # We choose to do the latter since I feel less inclined to change the project manifest than to change dependabot configs.
+      # For this to work, the manifest must not constrain mypy tighter than puyapy does: keep `mypy = "*"` in pyproject.toml.
+      #  (A `^1` range made puyapy >=5.9, which requires mypy==2.1.0, impossible to resolve.)
       - dependency-name: "mypy"
     groups:
       minor-and-patch:

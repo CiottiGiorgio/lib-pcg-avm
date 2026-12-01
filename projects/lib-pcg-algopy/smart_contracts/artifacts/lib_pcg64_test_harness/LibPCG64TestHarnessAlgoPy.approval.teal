@@ -76,7 +76,7 @@ pcg64_init:
 pcg64_random:
     proto 5 3
     pushbytes ""
-    dupn 3
+    dupn 2
     frame_dig -1
     itob
     dup
@@ -90,10 +90,9 @@ pcg64_random:
     frame_dig -2
     bnz pcg64_random_else_body@7
     intc_1 // 0
-    frame_bury 2
 
 pcg64_random_for_header@3:
-    frame_dig 2
+    dup
     frame_dig -1
     <
     bz pcg64_random_after_if_else@20
@@ -104,23 +103,22 @@ pcg64_random_for_header@3:
     frame_bury -4
     frame_bury -5
     itob
-    frame_dig 4
+    uncover 2
     swap
     concat
-    frame_bury 4
-    frame_dig 2
+    swap
     intc_0 // 1
     +
-    frame_bury 2
     b pcg64_random_for_header@3
 
 pcg64_random_after_if_else@20:
+    pop
     frame_dig -5
     frame_dig -4
-    frame_dig 4
-    frame_bury 2
-    frame_bury 1
-    frame_bury 0
+    uncover 2
+    uncover 5
+    uncover 5
+    uncover 5
     retsub
 
 pcg64_random_else_body@7:
@@ -150,12 +148,11 @@ pcg64_random_after_if_else@10:
     bury 1
     swap
     %
-    frame_bury 3
-    intc_1 // 0
     frame_bury 2
+    intc_1 // 0
 
 pcg64_random_for_header@11:
-    frame_dig 2
+    dup
     frame_dig -1
     <
     bz pcg64_random_after_if_else@20
@@ -169,7 +166,7 @@ pcg64_random_while_top@13:
     frame_bury 1
     frame_bury -4
     frame_bury -5
-    frame_dig 3
+    frame_dig 2
     >=
     bz pcg64_random_while_top@13
     frame_dig 1
@@ -178,14 +175,12 @@ pcg64_random_while_top@13:
     frame_dig -3
     +
     itob
-    frame_dig 4
+    uncover 2
     swap
     concat
-    frame_bury 4
-    frame_dig 2
+    swap
     intc_0 // 1
     +
-    frame_bury 2
     b pcg64_random_for_header@11
 
 pcg64_random_else_body@9:
