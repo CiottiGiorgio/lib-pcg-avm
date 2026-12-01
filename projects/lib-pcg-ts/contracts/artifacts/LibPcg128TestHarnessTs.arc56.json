@@ -4680,9 +4680,9 @@
     "compiler": "algod",
     "compilerVersion": {
       "major": 5,
-      "minor": 0,
-      "patch": 5,
-      "commitHash": "31186e99"
+      "minor": 1,
+      "patch": 1,
+      "commitHash": "0cb826e3"
     }
   }
 }
