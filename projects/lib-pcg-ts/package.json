@@ -22,5 +22,9 @@
     "oxlint": "^1.76.0",
     "prettier": "^3.0.3",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "glob": "^15.0.0",
+    "minimatch": "^11.0.10"
   }
 }
