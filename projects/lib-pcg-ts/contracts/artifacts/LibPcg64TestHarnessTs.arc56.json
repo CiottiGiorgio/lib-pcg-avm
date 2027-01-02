@@ -3886,8 +3886,8 @@
     "compilerVersion": {
       "major": 5,
       "minor": 1,
-      "patch": 1,
-      "commitHash": "0cb826e3"
+      "patch": 2,
+      "commitHash": "395260b9"
     }
   }
 }
